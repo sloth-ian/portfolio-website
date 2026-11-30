@@ -118,7 +118,7 @@ nav.wheel {     /* wheel variable */
 }
 .slice .shape path {    /* path inside of shape inside of slice */
     fill: hsl(var(--h) 75% 75%);  /* color + saturation */
-    stroke: hsl(var(--h) 75 75%);   /* stroke color same as fill color */
+    stroke: hsl(var(--h) 75% 75%);   /* stroke color same as fill color */
     stroke-width: 1.5;    /* no gaps */
     stroke-linejoin: round;   /* no pointy bits */
 }
