@@ -2,8 +2,8 @@
 
 /* main colors for stuff */
 :root {
-    --bg: #ffffff;       /* page background - periwinkle(ce9dfc) - changed to white for presentation */
-    --text: #1c1535;     /* main text - black*/
+    --bg: #f4f1ea;       /* page background - periwinkle(ce9dfc) - changed to cream for presentation */
+    --text: #1e1e1c;     /* main text - black*/
     --accent: #7c5cf0;   /* links - blue */
 }   /* reminder add dark mode - future dev */
 
