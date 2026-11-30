@@ -10,7 +10,7 @@ A personal website with modular capabilities so that I am able to add additional
 ## how it works
 Currently, the website utilizes basic HTML elements to build sections, which can be used to hold individual blocks(projects, artwork, etc.). Within `index.html`, sections are made up of `<section>` elements, consisting of a heading and paragraph text. When the page loads, `script.js` reads each section into an array, where it then turns each section into a slice of a SVG wheel. Each slice is labeled by the `data-title` (or `<h2>` if `data-title` not applicable), and linked using the `id`. This allows the website to be more modular, as the adding a `<section id="...">` to `index.html` automatically adds a new slice to the SVG navigation wheel, without additional JS code.
 
-![System Diagram](planning/System%Diagram.drawio.png)
+![System Diagram](planning/System%20Diagram.drawio.png)
 
 ## tech stack
 ### Tools
