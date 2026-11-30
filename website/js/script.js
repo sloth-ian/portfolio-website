@@ -70,10 +70,15 @@ const slices = sections.map(function (section, i) {
 
 make("circle", { "class": "hub", r: hub }, svg);
 
-function turnWheel(i) {                              
+function turnWheel(i, rotation_lock = false) {     //normally should be false?                          
     const stepDeg = 360 / sections.length;
     const target = 45 - i * stepDeg;             
-    rot += ((target - rot) % 360 + 360) % 360;  
+    if (rotation_lock) {    //rotation locks when i am not zoomed in so the zooming in button causes a full rotation when moving backwards
+        rot += ((target - rot) % 360 + 360) % 360;  
+    }
+    else {
+        rot += (((target - rot) % 360) + 540) % 360 - 180;
+    }
     nav.style.setProperty("--rot", rot);              
 }
 
@@ -165,7 +170,7 @@ function zoom(e) {
         e.preventDefault();
         if (!document.body.classList.contains("zoomed")) {
             document.body.classList.add("zoomed");
-            turnWheel(highlighted >= 0 ? highlighted : 0);
+            turnWheel(highlighted >= 0 ? highlighted : 0, true);
         } else {
             rot = (((rot % 360) + 540) % 360) - 180;
             spin.style.transition = "none";
