@@ -2,7 +2,7 @@
 personal portfolio website to showcase my stuff
 
 ## the problem
-The issue I am solving is a need to store my current and future projects somewhere, along with other things I want to showcase. 
+The issue I am solving is a need to store my current and future projects somewhere, along with other things I want to showcase. I would like this because I want to (eventually) show off cool stuff I am working on, along with other things about myself.
 
 ## the solution
 A personal website with modular capabilities so that I am able to add additional sections without breaking the main system. The focus of the website will be to showcase things. I believe this design would be considered a portfolio website.
@@ -16,7 +16,8 @@ Currently, the website utilizes basic HTML elements to build sections, which can
 - Structure: HTML - Core website processes (base code - text, links, etc.)
 - Styling: CSS - Design usage (transitions, stylized buttons, etc.)
 - Behavior: JavaScript - additional functions (working buttons, modular parts, etc.)
-- Data: I don't store any consumer data for this (no logins or stuff)
+- Viewer Data: I don't store any consumer data for this (no logins or stuff)
+- Website Data: Data is hardcoded into HTML (portfolio project/link data)
 - Hosting: GitHub Pages or I might try using the school's provided webpage - Currently Github Pages.
 - Coding Tools: VS Code, Git, browser dev tools
 
