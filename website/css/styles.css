@@ -48,12 +48,17 @@ header {
     padding-top: 2rem;    /* extra padding for top */
 }
 
-nav {   /* navigation bar */
-    display: flex;          /* horizontal navbar (CSS FlexBox) */
-    flex-wrap: wrap;        /* becomes new line if too thin */
-    gap: 1rem;    /* gap between each link */
-    border-bottom: 1px solid;     /* bottom border bar 1 px thick solid bar */
+/*
+Commented out for redundancy - use later for additional navigation bar (f.d.)
+nav {   /* navigation bar 
+    display: flex;          /* horizontal navbar (CSS FlexBox) 
+    flex-wrap: wrap;        /* becomes new line if too thin 
+    gap: 1rem;    /* gap between each link 
+    border-bottom: 1px solid;     /* bottom border bar 1 px thick solid bar 
 }
+
+*/
+
 
 nav a {     /* links in nav bar */
     text-decoration: none;    /* no underline */
