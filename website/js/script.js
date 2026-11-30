@@ -165,8 +165,10 @@ function zoom(e) {
     if (!document.body.classList.contains("viewing")) {
         e.preventDefault();
         if (!document.body.classList.contains("zoomed")) {
+            const target = highlighted >= 0 ? highlighted : 0;
+            setHighlight(target);  
             document.body.classList.add("zoomed");
-            turnWheel(highlighted >= 0 ? highlighted : 0, true);
+            turnWheel(target, true);
         } else {
             rot = (((rot % 360) + 540) % 360) - 180;
             spin.style.transition = "none";
