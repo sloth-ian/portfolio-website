@@ -24,11 +24,11 @@ function point(radius, angle) {            // cartesian coordinates (x,y)
 function slicePath(startAngle, endAngle) {               // the outline of one slice (for the wheel wedges)
     const startOuter = point(outer, startAngle), endOuter = point(outer, endAngle);
     const startInner = point(inner, startAngle), endInner = point(inner, endAngle);
-    const MAX = endAngle - startAngle > Math.PI ? 1 : 0;
+    const max = endAngle - startAngle > Math.PI ? 1 : 0;
     return "M" + startOuter.join(" ") +
-    " A" + outer + " " + outer + " 0 " + MAX + " 1 " + endOuter.join(" ") +
+    " A" + outer + " " + outer + " 0 " + max + " 1 " + endOuter.join(" ") +
     " L" + endInner.join(" ") +
-    " A" + inner + " " + inner + " 0 " + MAX + " 0 " + startInner.join(" ") + " Z";
+    " A" + inner + " " + inner + " 0 " + max + " 0 " + startInner.join(" ") + " Z";
 }
 
 nav.innerHTML = "";   // removes all links inside (no duplicates)
@@ -49,7 +49,7 @@ const slices = sections.map(function (section, i) {
     //slice maker
     const slice = make("a", { "class": "slice", href: "#" + section.id }, spin); 
     slice.style.setProperty("--h", (250 + (i / sections.length) * 360) % 360);
-        // each slice gets its own color - FIGURE OUT BETTER COLOR SETUP LATER
+        // each slice gets its own color - more cohesive color scheme for f.d.
     make("path", { "class": "hit", d: path }, slice);          // hitbox invisible
     const shape = make("g", { "class": "shape" }, slice);   // slice go bigger
     make("path", { d: path }, shape);
@@ -74,10 +74,10 @@ function turnWheel(i, rotation_lock = false) {     //normally should be false?
     const stepDeg = 360 / sections.length;
     const target = 45 - i * stepDeg;             
     if (rotation_lock) {    //rotation locks when i am not zoomed in so the zooming in button causes a full rotation when moving backwards
-        rot += ((target - rot) % 360 + 360) % 360;  
+        rot += ((target - rot) % 360 + 360) % 360;  //full rotation
     }
     else {
-        rot += (((target - rot) % 360) + 540) % 360 - 180;
+        rot += (((target - rot) % 360) + 540) % 360 - 180;  //shortest path
     }
     nav.style.setProperty("--rot", rot);              
 }

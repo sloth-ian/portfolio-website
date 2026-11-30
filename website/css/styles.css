@@ -2,10 +2,10 @@
 
 /* main colors for stuff */
 :root {
-    --bg: #ce9dfc;       /* page background - periwinkle*/
+    --bg: #ffffff;       /* page background - periwinkle(ce9dfc) - changed to white for presentation */
     --text: #1c1535;     /* main text - black*/
     --accent: #7c5cf0;   /* links - blue */
-}   /* reminder add dark mode */
+}   /* reminder add dark mode - future dev */
 
 * {     /* applies to everything cus of the * */
     box-sizing: border-box;   /* shrinks the box padding so dimensions are stable (better than content-box?) */
@@ -14,10 +14,10 @@
 /* main page body stuff */
 body {
     margin: 0;    /* all sides 0 margin so body goes everywhere */
-    background: var(--bg);    /* colors the background periwinkle */
-    color: var(--text);   /* text color */
-    font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;   
-    /* windows comics sans, apple chalkboard, other is cursive and then sans-serif - CHANGE IT TO SOMETHING BETTER LATER*/
+    background: var(--bg);
+    color: var(--text);   
+    font-family: "Courier New", Courier, monospace;
+    /* adjusted to courier new from original fonts + fallback fonts */
     line-height: 1.5;     /* 1.5 line spacing */
 }
 
@@ -96,20 +96,21 @@ nav.wheel {     /* wheel variable */
     border-bottom: none;
 }
 
-.wheel svg {    /* svg allows me to be more exact in this case */
+.wheel svg {    /* svg allows me to be more exact in this case - better than html for arcs and rounded edges */
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;    /* can go outside of frame */
 }
 
-.slice {    /* slice variable */
+.slice {    /* slice variable - slice of the wheel (each section) */
     cursor: pointer;  /* turns the cursor into the little pointing hand */
     outline: none;    /* no outline */
 }
 .slice .hit {
     fill: transparent;              
-    /* make the slice invisible, and then later on other code will make the shape more visible so it doesn't flicker with the cursor */
+    /* make the slice invisible, and then later on other code will make the shape more visible so it doesn't flicker with the cursor
+        - hitbox of the slice essentially */
 }
 .slice .shape {
     transform-origin: 0 0;          /* 0 0 is center of circle, anchor point */
@@ -150,6 +151,9 @@ nav.wheel {     /* wheel variable */
 
 /* exit code */
 #back { display: none; } 
+
+/* .viewing and .zoomed are class selectors for their respective states (if you are viewing the menu or zoomed in)
+    - will be useful if I need to have state specific events for f.d. */
 
 body.viewing nav.wheel { display: none; }
 body.viewing #back { display: block; margin-bottom: 1rem; }
