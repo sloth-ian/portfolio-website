@@ -70,7 +70,7 @@ const slices = sections.map(function (section, i) {
 
 make("circle", { "class": "hub", r: hub }, svg);
 
-function turnWheel(i, rotation_lock = false) {     //normally should be false?                          
+function turnWheel(i, rotation_lock = false) {     //default is false                         
     const stepDeg = 360 / sections.length;
     const target = 45 - i * stepDeg;             
     if (rotation_lock) {    //rotation locks when i am not zoomed in so the zooming in button causes a full rotation when moving backwards

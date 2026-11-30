@@ -5,7 +5,7 @@
     --bg: #f4f1ea;       /* page background - periwinkle(ce9dfc) - changed to cream for presentation */
     --text: #1e1e1c;     /* main text - black*/
     --accent: #7c5cf0;   /* links - blue */
-}   /* reminder add dark mode - future dev */
+}   /* reminder add dark mode - future dev. */
 
 * {     /* applies to everything cus of the * */
     box-sizing: border-box;   /* shrinks the box padding so dimensions are stable (better than content-box?) */
@@ -118,7 +118,7 @@ nav.wheel {     /* wheel variable */
 }
 .slice .shape path {    /* path inside of shape inside of slice */
     fill: hsl(var(--h) 75% 75%);  /* color + saturation */
-    stroke: hsl(var(--h) 75% 75%);   /* stroke color same as fill color */
+    stroke: hsl(var(--h) 75% 75%);   
     stroke-width: 1.5;    /* no gaps */
     stroke-linejoin: round;   /* no pointy bits */
 }
