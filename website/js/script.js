@@ -2,6 +2,7 @@ const nav = document.getElementById("nav");     // get nav / finds the id = nav 
 const sections = Array.from(document.querySelectorAll("main section"));     // saves all sections in main
 let highlighted = -1;
 let rot = 0;
+let hoverLock = false;
 
 // svg stuff
 
@@ -55,10 +56,14 @@ const slices = sections.map(function (section, i) {
     const pos = point(labelDist, mid);
     make("text", { "class": "label", x: pos[0], y: pos[1] }, shape).textContent = label;
 
-    slice.addEventListener("mouseenter", function () { setHighlight(i); });
+    slice.addEventListener("mouseenter", function () { 
+        if (hoverLock) return;
+        setHighlight(i);
+    });
     slice.addEventListener("focus", function () { setHighlight(i); });
 
     slice.addEventListener("mouseleave", function () { 
+        if (hoverLock || document.body.classList.contains("zoomed")) return;
         slice.classList.remove("highlight"); 
         highlighted = -1;
     });
@@ -167,6 +172,8 @@ function zoom(e) {
         if (!document.body.classList.contains("zoomed")) {
             const target = highlighted >= 0 ? highlighted : 0;
             setHighlight(target);  
+            hoverLock = true;
+            setTimeout(function () { hoverLock = false; }, 700);
             document.body.classList.add("zoomed");
             turnWheel(target, true);
         } else {
