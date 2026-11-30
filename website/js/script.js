@@ -1,6 +1,5 @@
 const nav = document.getElementById("nav");     // get nav / finds the id = nav in html
-const sections = Array.from(document.querySelectorAll("main section"));     // saves all sections in main + has the .some function
-let current = 0;
+const sections = Array.from(document.querySelectorAll("main section"));     // saves all sections in main
 let highlighted = -1;
 let rot = 0;
 
@@ -73,7 +72,7 @@ make("circle", { "class": "hub", r: hub }, svg);
 function turnWheel(i, rotation_lock = false) {     //default is false                         
     const stepDeg = 360 / sections.length;
     const target = 45 - i * stepDeg;             
-    if (rotation_lock) {    //rotation locks when i am not zoomed in so the zooming in button causes a full rotation when moving backwards
+    if (rotation_lock) {    //rotation locks when i am not zoomed in - always clockwise
         rot += ((target - rot) % 360 + 360) % 360;  //full rotation
     }
     else {
@@ -83,7 +82,6 @@ function turnWheel(i, rotation_lock = false) {     //default is false
 }
 
 function showMenu() {                              // menu mode only wheel
-    current = -1;                                  // nothing is selected
     highlighted = -1;
     document.body.classList.remove("viewing");
     sections.forEach(function (section) { section.classList.add("hidden"); });
@@ -91,8 +89,6 @@ function showMenu() {                              // menu mode only wheel
 }
 
 function showSection(i) {  // old highlight function + it hides all the sections + slice
-    current = i;
-    setHighlight(i);
     document.body.classList.remove("zoomed");
     document.body.classList.add("viewing");
 
@@ -121,11 +117,11 @@ function setHighlight(i) {
 }
 
 function moveHighlight(direction) {
-    let i = highlighted;
-    do {
-        i = (i + direction + sections.length) % sections.length;
-    } while (i === current && sections.length > 1);
-    setHighlight(i);
+    if (highlighted < 0) {
+        setHighlight(direction > 0 ? 0 : -1);   //quick no highlight check
+    } else {
+        setHighlight(highlighted + direction);
+    }
 }
 
 function route() {  // reads url to check section hider

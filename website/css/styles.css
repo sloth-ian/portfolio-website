@@ -38,7 +38,7 @@ a {
 }
 
 /* head foot section */
-header, nav, main, footer {
+header, main, footer {
     max-width: 700px;       /* max width of sentence/line */
     margin: 0 auto;         /* center text */
     padding: 1rem 1.5rem;     /* spacing (rem is default font size) */
@@ -64,13 +64,15 @@ nav a {     /* links in nav bar */
     text-decoration: none;    /* no underline */
 }
 
-nav a:hover {   /* links in nav bar when you hover over them */
-    text-decoration: underline;   /* now underline */
+/*
+nav a:hover {   /* links in nav bar when you hover over them 
+    text-decoration: underline;   /* now underline 
 }
 
-nav a.active {  /* adds the script.js active modifier */
-    text-decoration: line-through;  /* idk what to put so it should be a strikethrough rn - CHANGE LATER */
+nav a.active {  /* adds the script.js active modifier 
+    text-decoration: line-through;  /* idk what to put so it should be a strikethrough rn - CHANGE LATER 
 }
+*/
 
 .hidden {   /* hides the not used sections */
     display: none;
@@ -93,12 +95,8 @@ html {
 
 nav.wheel {     /* wheel variable */
     --size: min(86vw, 500px);   /* size of the wheel (86% of view width at max) */
-    display: block;
     width: var(--size);
-    max-width: none;
     margin: 2rem auto;
-    padding: 0;
-    border-bottom: none;
 }
 
 .wheel svg {    /* svg allows me to be more exact in this case - better than html for arcs and rounded edges */
